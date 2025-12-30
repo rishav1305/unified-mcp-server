@@ -9,7 +9,7 @@ class JiraService:
 
     def __init__(self, url: Optional[str] = None, username: Optional[str] = None, api_token: Optional[str] = None):
         self.url = url or os.environ.get("JIRA_URL")
-        self.username = username or os.environ.get("JIRA_USERNAME")
+        self.username = username or os.environ.get("JIRA_USER_EMAIL") or os.environ.get("JIRA_USERNAME")
         self.api_token = api_token or os.environ.get("JIRA_API_TOKEN")
 
         if not all([self.url, self.username, self.api_token]):
